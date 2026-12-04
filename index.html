@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#123e37">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Norte · Mi ubicación</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<header><div class="barra"><strong><img src="./icons/icon-192.png" alt="">Norte</strong><span>Geolocalización</span></div></header>
+<main>
+  <section class="portada" aria-labelledby="titulo">
+    <div class="relieve" aria-hidden="true"></div>
+    <div class="intro"><p class="etiqueta">POSICIÓN DEL DISPOSITIVO</p>
+      <h1 id="titulo">Mi ubicación</h1>
+      <p>Consulta tus coordenadas y su margen de error, o selecciona tu zona manualmente.</p>
+    </div>
+  </section>
+  <div class="panel">
+    <section id="previo" aria-labelledby="pregunta">
+      <h2 id="pregunta" tabindex="-1">¿Quieres usar tu ubicación?</h2>
+      <p>Al confirmar, el navegador puede pedirte permiso. Haremos una sola lectura. La aplicación muestra el resultado aquí, sin guardarlo ni enviarlo a un servidor.</p>
+      <label class="opcion"><input type="checkbox" id="alta"><span><b>Solicitar mayor precisión</b><small>Útil en el celular con GPS. Puede tardar más. Para laptop, deja esta opción desactivada.</small></span></label>
+      <p id="permiso" class="nota"></p>
+      <button id="medir">Permitir y obtener ubicación</button>
+      <button id="elegir" class="secundario">Elegir zona manualmente</button>
+    </section>
+    <section id="espera" hidden><h2 tabindex="-1">Buscando tu ubicación…</h2><p>Si aparece el aviso del navegador, responde para continuar.</p><button id="omitir" class="secundario">Usar zona manual</button></section>
+    <section id="manual" hidden>
+      <h2 tabindex="-1">Elige tu zona</h2>
+      <p id="motivo" role="status"></p>
+      <form id="formulario">
+        <label for="zona">Municipio o zona</label>
+        <select id="zona" required>
+          <option value="">Selecciona una opción</option>
+          <option>Cuernavaca</option><option>Emiliano Zapata</option><option>Jiutepec</option>
+          <option>Temixco</option><option>Yautepec</option><option>Cuautla</option>
+          <option value="otra">Otra zona…</option>
+        </select>
+        <div id="personalizada" hidden><label for="nombre">Nombre de tu zona</label><input id="nombre" maxlength="80" autocomplete="off" placeholder="Municipio, ciudad o colonia"></div>
+        <button>Usar esta zona</button>
+      </form>
+      <button class="secundario volver">Volver al aviso de permiso</button>
+    </section>
+    <section id="resultado" hidden>
+      <p class="etiqueta" id="fuente"></p><h2 id="diagnostico" tabindex="-1"></h2>
+      <div id="datos"><p class="radio" id="radio"></p>
+        <dl><div><dt>Latitud</dt><dd id="lat"></dd></div><div><dt>Longitud</dt><dd id="lon"></dd></div><div><dt>Lectura local</dt><dd id="hora"></dd></div></dl>
+      </div>
+      <p id="detalle"></p>
+      <button class="volver">Borrar y volver al inicio</button>
+      <button id="cambiar" class="secundario">Elegir otra zona</button>
+    </section>
+  </div>
+  <aside>
+    <h2>Cómo leer el margen</h2>
+    <p>Un radio de 20 m indica que la posición real se estima dentro de un círculo de 20 metros alrededor de la coordenada, con un 95 % de confianza.</p>
+    <div class="escala"><span>Hasta 50 m</span><b>Alta precisión</b></div>
+    <div class="escala"><span>Más de 50 m</span><b>Aproximada</b></div>
+    <p>El límite de 50 m es un criterio de esta práctica. El GPS suele dar radios menores que el Wi-Fi o la IP, pero el navegador no identifica la fuente.</p>
+    <details><summary>Permisos en celular y laptop</summary><p>En Android, revisa si permitiste ubicación precisa. En iPhone, Safari y la app instalada pueden pedir permisos por separado. En equipos sin GPS, prueba el modo normal o elige tu zona.</p></details>
+    <details><summary>Instalar y usar sin conexión</summary><p>En Android, busca la opción de instalación en el menú del navegador. En Safari, usa Compartir y Agregar a pantalla de inicio. Tras la primera carga y el guardado en caché, puedes abrir la interfaz sin internet. La lectura depende del dispositivo y puede requerir conexión.</p></details>
+  </aside>
+  <noscript>Activa JavaScript para consultar tu ubicación.</noscript>
+</main>
+<footer>Práctica 6.3 · Aplicaciones web progresivas</footer>
+</body></html>
